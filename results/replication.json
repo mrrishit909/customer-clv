@@ -1,0 +1,25 @@
+{
+  "customers": 2357,
+  "published": {
+    "r": 0.243,
+    "alpha": 4.414,
+    "a": 0.793,
+    "b": 2.426,
+    "log_likelihood": -9582.4,
+    "p": 6.25,
+    "q": 3.74,
+    "gamma": 15.44,
+    "gg_customers": 946
+  },
+  "ours": {
+    "r": 0.2426,
+    "alpha": 4.4136,
+    "a": 0.7929,
+    "b": 2.4259,
+    "log_likelihood": -9582.4292,
+    "p": 6.2496,
+    "q": 3.7442,
+    "gamma": 15.4435,
+    "gg_customers": 946
+  }
+}
