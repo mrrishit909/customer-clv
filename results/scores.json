@@ -1,0 +1,60 @@
+{
+  "train": {
+    "customers": 4219,
+    "churn_rate": 0.5316425693292249
+  },
+  "test": {
+    "customers": 4321,
+    "churn_rate": 0.42605878268919234,
+    "actual_revenue": 4256440.84,
+    "actual_purchases": 7583,
+    "bgnbd_predicted_purchases": 7428.3637685542335
+  },
+  "bgnbd": {
+    "r": 0.6843895981759488,
+    "alpha": 9.640858313324944,
+    "a": 0.14867032214763362,
+    "b": 3.392914476381784,
+    "log_likelihood": -57798.103934969484
+  },
+  "gamma_gamma": {
+    "p": 2.4114900473276784,
+    "q": 3.5843856319482756,
+    "gamma": 428.4456955587533,
+    "customers": 3326,
+    "log_likelihood": -22493.31310732605
+  },
+  "horizon_weeks": 26.142857142857142,
+  "churn": {
+    "Recency rule (longest since last purchase)": {
+      "auc": 0.7312991712077938,
+      "top10_churn_rate": 0.7592592592592593
+    },
+    "BG/NBD (fewest expected purchases)": {
+      "auc": 0.7819190131590474,
+      "top10_churn_rate": 0.75
+    },
+    "Logistic regression": {
+      "auc": 0.776913406108181,
+      "top10_churn_rate": 0.7407407407407407
+    },
+    "Gradient boosting": {
+      "auc": 0.7602889383399625,
+      "top10_churn_rate": 0.7268518518518519
+    }
+  },
+  "value": {
+    "Same as last 6 months": {
+      "spearman": 0.550035985467936,
+      "mae": 620.4768201805138,
+      "predicted_total": 3039801.0,
+      "top10_revenue_share": 0.6019838819138856
+    },
+    "BG/NBD x Gamma-Gamma": {
+      "spearman": 0.6119180891534769,
+      "mae": 622.2633560029238,
+      "predicted_total": 3543361.136272357,
+      "top10_revenue_share": 0.618543080702139
+    }
+  }
+}

@@ -46,10 +46,23 @@ def bgnbd_ll(params, x, t_x, T):
 
 def fit_bgnbd(s):
     x, t_x, T = s["x"].values, s["t_x"].values, s["T"].values
-    nll = lambda p: -bgnbd_ll(np.exp(p), x, t_x, T).sum()
-    res = minimize(nll, np.log([0.5, 5.0, 0.8, 2.5]), method="Nelder-Mead", options={"maxiter": 20000, "xatol": 1e-9, "fatol": 1e-9})
+    res = _best_fit(lambda p: -bgnbd_ll(np.exp(p), x, t_x, T).sum(),
+                    [[0.5, 5.0, 0.8, 2.5], [1, 1, 1, 1], [0.2, 20, 0.3, 5], [2, 10, 2, 10]])
     r, alpha, a, b = np.exp(res.x)
     return {"r": r, "alpha": alpha, "a": a, "b": b, "log_likelihood": -res.fun}
+
+
+def _best_fit(nll, starts):
+    """Maximum likelihood from several starting points (in log space); keeps the best finite answer.
+    One start on the retail data wandered to a far worse corner (log-likelihood -23,059 vs -22,493)."""
+    best = None
+    for start in starts:
+        for method in ("Nelder-Mead", "L-BFGS-B"):
+            with np.errstate(all="ignore"):
+                res = minimize(nll, np.log(start), method=method, options={"maxiter": 20000})
+            if np.isfinite(res.fun) and (best is None or res.fun < best.fun):
+                best = res
+    return best
 
 
 def p_alive(p, s):
@@ -82,8 +95,8 @@ def gg_ll(params, m_x, x):
 
 def fit_gamma_gamma(s):
     s = s[(s["x"] > 0) & (s["m_x"] > 0)]
-    nll = lambda v: -gg_ll(np.exp(v), s["m_x"].values, s["x"].values).sum()
-    res = minimize(nll, np.log([1.0, 1.0, 1.0]), method="Nelder-Mead", options={"maxiter": 20000, "xatol": 1e-9, "fatol": 1e-9})
+    res = _best_fit(lambda v: -gg_ll(np.exp(v), s["m_x"].values, s["x"].values).sum(),
+                    [[1, 1, 1], [1, 1, 5], [2, 3, 50], [5, 3, 15], [2, 4, 400]])
     p, q, g = np.exp(res.x)
     return {"p": p, "q": q, "gamma": g, "customers": len(s), "log_likelihood": -res.fun}
 
